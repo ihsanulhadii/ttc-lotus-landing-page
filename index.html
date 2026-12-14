@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTC Lotus — Table Tennis Club Lotus Jasmine</title>
+  <meta name="description" content="Komunitas Tenis Meja TTC Lotus (Table Tennis Club Lotus Jasmine) — Wadah olahraga, menjaga kebugaran, dan silaturahmi setiap akhir pekan di Perumahan Lotus Jasmine." />
+  <link rel="icon" type="image/png" href="assets/logo-ttc.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Outfit"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#06101F',
+              900: '#0B1B34',
+              800: '#12294D',
+              700: '#1A3A6D',
+            },
+            court: {
+              blue: '#1E4E8C',
+              green: '#0D9488',
+              emerald: '#10B981',
+            },
+            pingpong: {
+              orange: '#F97316',
+              amber: '#FB923C',
+            }
+          },
+          boxShadow: {
+            'sport': '0 20px 50px -12px rgba(11, 27, 52, 0.25)',
+            'glow': '0 0 35px -5px rgba(249, 115, 22, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle Ping-Pong Table Court Pattern */
+    .court-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Active nav indicator */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2.5px;
+      border-radius: 9999px;
+      background: #F97316;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Organization Chart Precision Connectors */
+    .org-diagram {
+      --line-color: #1A3A6D;
+      --line-accent: #F97316;
+      --line-width: 3px;
+    }
+    .org-line-v {
+      width: var(--line-width);
+      background: linear-gradient(180deg, #1A3A6D 0%, #2563EB 100%);
+    }
+
+    /* Lightbox Transition */
+    #lightbox-modal {
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    #lightbox-modal.hidden-modal {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #lightbox-modal.visible-modal {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-pingpong-orange selection:text-white">
+
+  <!-- ================= 1. NAVBAR ================= -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-navy-900/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Left: Logo + Brand Text -->
+        <a href="#home" class="flex items-center gap-3.5 group focus:outline-none">
+          <div class="relative w-12 h-12 rounded-full overflow-hidden bg-white p-0.5 ring-2 ring-pingpong-orange/80 shadow-md transition-transform duration-300 group-hover:scale-105">
+            <img src="assets/logo-ttc.png" alt="Logo TTC Lotus" class="w-full h-full object-cover rounded-full" />
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white leading-none">
+              TTC <span class="text-pingpong-orange">Lotus</span>
+            </span>
+            <span class="text-[11px] sm:text-xs font-medium text-slate-300 tracking-wider uppercase mt-0.5">
+              Lotus Jasmine Club
+            </span>
+          </div>
+        </a>
+
+        <!-- Right: Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7" aria-label="Menu Utama">
+          <a href="#home" data-section="home" class="nav-link active text-sm font-semibold text-white hover:text-pingpong-amber transition-colors">Home</a>
+          <a href="#tentang" data-section="tentang" class="nav-link text-sm font-medium text-slate-200 hover:text-white transition-colors">Tentang</a>
+          <a href="#jadwal" data-section="jadwal" class="nav-link text-sm font-medium text-slate-200 hover:text-white transition-colors">Jadwal</a>
+          <a href="#galeri" data-section="galeri" class="nav-link text-sm font-medium text-slate-200 hover:text-white transition-colors">Galeri</a>
+          <a href="#lokasi" data-section="lokasi" class="nav-link text-sm font-medium text-slate-200 hover:text-white transition-colors">Lokasi</a>
+          <a href="#pengurus" data-section="pengurus" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-pingpong-orange hover:bg-orange-600 text-white shadow-md hover:shadow-glow transition-all duration-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Pengurus
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Buka Menu Navigasi" aria-expanded="false" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-pingpong-orange transition">
+          <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-950/98 border-t border-white/10 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+      <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-semibold text-white hover:bg-white/10 transition">Home</a>
+      <a href="#tentang" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 transition">Tentang Kami</a>
+      <a href="#jadwal" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 transition">Jadwal Latihan</a>
+      <a href="#galeri" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 transition">Galeri Foto</a>
+      <a href="#lokasi" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 transition">Lokasi Lapangan</a>
+      <div class="pt-2">
+        <a href="#pengurus" class="mobile-nav-link flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl text-base font-bold bg-pingpong-orange text-white shadow-md">
+          Struktur Pengurus
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 2. MENU UTAMA: HOME (HERO SECTION) ================= -->
+    <section id="home" class="relative pt-28 pb-16 sm:pt-32 sm:pb-24 bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 text-white overflow-hidden court-grid-bg">
+      <!-- Decorative Ping-Pong Court Lines & Glow -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-full bg-white/5 pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-pingpong-orange/15 blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute bottom-0 -left-24 w-96 h-96 rounded-full bg-court-emerald/15 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Hero Text Header -->
+        <div class="max-w-4xl mx-auto text-center mb-10 sm:mb-12">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs sm:text-sm font-semibold text-pingpong-amber mb-6">
+            <span class="w-2.5 h-2.5 rounded-full bg-pingpong-orange animate-pulse"></span>
+            Komunitas Tenis Meja • Berdiri Sejak 2022
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.15] mb-5">
+            TTC Lotus — <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-pingpong-amber">Table Tennis Club Lotus Jasmine</span>
+          </h1>
+
+          <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto mb-8">
+            Menyatukan semangat olahraga, kebugaran, dan hangatnya kebersamaan di setiap pukulan. Terbuka bagi warga Perumahan Lotus Jasmine maupun rekan pecinta tenis meja.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <a href="#jadwal" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-bold text-sm sm:text-base bg-pingpong-orange hover:bg-orange-600 text-white shadow-glow transition-all duration-200 hover:-translate-y-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Lihat Jadwal Latihan
+            </a>
+            <a href="#lokasi" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-sm transition-all duration-200">
+              <svg class="w-5 h-5 text-court-emerald" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Lokasi PTM Lotus Jasmine
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Main Image Frame (Modern Wide Showcase) -->
+        <div class="max-w-6xl mx-auto">
+          <div class="relative rounded-2xl sm:rounded-3xl p-2 sm:p-3 bg-white/10 border border-white/20 backdrop-blur-md shadow-2xl">
+            <div class="relative rounded-xl sm:rounded-2xl overflow-hidden aspect-[16/10] sm:aspect-[16/9] bg-navy-950">
+              <img
+                src="assets/hero-banner.jpg"
+                alt="Kebersamaan Anggota TTC Lotus — Table Tennis Club Lotus Jasmine"
+                class="w-full h-full object-cover object-center"
+              />
+              <!-- Subtle bottom gradient for badge legibility without covering faces -->
+              <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-6 sm:right-6 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-court-emerald text-white shadow">
+                    PTM Lotus Jasmine
+                  </span>
+                  <span class="text-xs sm:text-sm font-medium text-white/95 drop-shadow">
+                    Semangat Sportivitas &amp; Silaturahmi Akhir Pekan
+                  </span>
+                </div>
+                <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 bg-navy-950/70 px-3 py-1.5 rounded-full border border-white/15">
+                  Sabtu &amp; Minggu • 08.00 WIB – Selesai
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TENTANG KAMI (SEJARAH & PROFIL) ================= -->
+    <section id="tentang" class="py-16 sm:py-24 bg-white relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Column: Section Heading & Pillars -->
+          <div class="lg:col-span-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900/5 text-navy-800 text-xs font-bold uppercase tracking-wider mb-4">
+              <span class="w-2 h-2 rounded-full bg-pingpong-orange"></span>
+              Tentang Kami
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 tracking-tight leading-tight mb-4">
+              Sejarah &amp; Profil <span class="text-court-blue">TTC Lotus</span>
+            </h2>
+            <p class="text-slate-600 text-base leading-relaxed mb-6">
+              Berangkat dari semangat hidup sehat di lingkungan rumah hingga menjadi keluarga besar pecinta tenis meja yang hangat dan inklusif.
+            </p>
+
+            <!-- Value Highlights -->
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="w-9 h-9 rounded-xl bg-navy-900 text-pingpong-orange flex items-center justify-center font-display font-extrabold text-sm mb-2.5">
+                  22
+                </div>
+                <p class="font-bold text-navy-900 text-sm">Sejak Tahun 2022</p>
+                <p class="text-xs text-slate-500 mt-0.5">Inisiatif warga komplek</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="w-9 h-9 rounded-xl bg-court-emerald/15 text-court-green flex items-center justify-center mb-2.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                  </svg>
+                </div>
+                <p class="font-bold text-navy-900 text-sm">Terbuka &amp; Akrab</p>
+                <p class="text-xs text-slate-500 mt-0.5">Warga &amp; rekan luar komplek</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Narrative Editorial Card -->
+          <div class="lg:col-span-7">
+            <div class="relative rounded-3xl bg-gradient-to-br from-slate-50 via-white to-slate-100/80 p-7 sm:p-10 border border-slate-200 shadow-sport">
+              <!-- Decorative Top Accent Bar (Table Tennis Court Theme) -->
+              <div class="absolute top-0 inset-x-8 h-1.5 rounded-b-full bg-gradient-to-r from-navy-800 via-court-emerald to-pingpong-orange"></div>
+
+              <div class="flex items-center gap-3.5 mb-6">
+                <img src="assets/logo-ttc.png" alt="Logo TTC Lotus" class="w-12 h-12 rounded-full object-cover ring-2 ring-navy-900/10 shadow-sm" />
+                <div>
+                  <h3 class="font-display font-bold text-lg text-navy-900">TTC Lotus Jasmine</h3>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-pingpong-orange">Olahraga • Silaturahmi • Ngopi Santai</p>
+                </div>
+              </div>
+
+              <blockquote class="text-slate-700 text-base sm:text-[17px] leading-[1.85] font-normal space-y-4">
+                <p>
+                  <span class="font-bold text-navy-900">TTC Lotus Jasmine</span> berawal pada masa pandemi tahun 2022, ketika aktivitas masyarakat lebih banyak terbatas di rumah. Berawal dari inisiatif beberapa bapak-bapak komplek yang rutin berolahraga setiap akhir pekan, kegiatan ini tidak hanya menjadi ajang bermain tenis meja untuk menjaga kebugaran, tetapi juga wadah silaturahmi dan ngopi santai bersama.
+                </p>
+                <p>
+                  Seiring berjalannya waktu, keanggotaan TTC Lotus terus berkembang pesat—kini tidak hanya diikuti oleh warga komplek Perumahan Lotus Jasmine saja, tetapi juga terbuka dan dihadiri oleh banyak rekan pecinta tenis meja dari luar komplek.
+                </p>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= JADWAL LATIHAN ================= -->
+    <section id="jadwal" class="py-14 sm:py-20 bg-slate-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-navy-950 via-navy-900 to-court-blue text-white shadow-sport border border-navy-700/60">
+          <!-- Ping Pong Table White Border & Center Net Motif -->
+          <div class="absolute inset-3 sm:inset-4 border-2 border-white/15 rounded-2xl pointer-events-none" aria-hidden="true"></div>
+          <div class="hidden lg:block absolute top-4 bottom-4 left-1/2 w-0.5 bg-white/10 pointer-events-none" aria-hidden="true"></div>
+
+          <div class="relative p-7 sm:p-10 lg:p-12">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-8 sm:mb-10">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-court-emerald/20 border border-court-emerald/40 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
+                  Agenda Rutin Mingguan
+                </div>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-white">
+                  Jadwal Latihan &amp; Kumpul Bersama
+                </h2>
+              </div>
+              <p class="text-slate-300 text-sm sm:text-base max-w-md">
+                Siapkan bet terbaik Anda! Mari berolahraga, sparring santai, dan ngopi bareng di akhir pekan.
+              </p>
+            </div>
+
+            <!-- 3 Schedule Info Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+              <!-- Hari -->
+              <div class="group rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-sm border border-white/15 p-6 transition-all duration-200">
+                <div class="w-12 h-12 rounded-2xl bg-pingpong-orange text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Hari Latihan</p>
+                <p class="font-display font-bold text-xl sm:text-2xl text-white">Setiap Sabtu &amp; Minggu</p>
+              </div>
+
+              <!-- Waktu -->
+              <div class="group rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-sm border border-white/15 p-6 transition-all duration-200">
+                <div class="w-12 h-12 rounded-2xl bg-court-emerald text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Waktu</p>
+                <p class="font-display font-bold text-xl sm:text-2xl text-white">Pukul 08.00 WIB – Selesai</p>
+              </div>
+
+              <!-- Lokasi -->
+              <div class="group rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-sm border border-white/15 p-6 transition-all duration-200">
+                <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Lokasi</p>
+                <p class="font-display font-bold text-xl sm:text-2xl text-white">Perumahan Lotus Jasmine</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALERI FOTO ================= -->
+    <section id="galeri" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900/5 text-navy-800 text-xs font-bold uppercase tracking-wider mb-3">
+            <span class="w-2 h-2 rounded-full bg-court-emerald"></span>
+            Dokumentasi Kegiatan
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 tracking-tight mb-3">
+            Galeri <span class="text-court-blue">TTC Lotus</span>
+          </h2>
+          <p class="text-slate-600 text-base">
+            Momen keseruan latihan rutin, pertandingan persahabatan, dan suasana asri lapangan PTM Lotus Jasmine. Klik foto untuk memperbesar.
+          </p>
+        </div>
+
+        <!-- Responsive Grid: 1-2 cols on mobile, 3 cols on desktop -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Galeri 1 -->
+          <figure
+            class="gallery-card group relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer"
+            data-index="0"
+            data-src="assets/galeri-1.jpg"
+            data-caption="Suasana Lapangan Outdoor PTM Lotus Jasmine yang Teduh & Asri"
+            tabindex="0"
+            role="button"
+            aria-label="Perbesar foto: Suasana Lapangan Outdoor PTM Lotus Jasmine yang Teduh & Asri"
+          >
+            <div class="aspect-[4/3] overflow-hidden bg-navy-950">
+              <img
+                src="assets/galeri-1.jpg"
+                alt="Lapangan Tenis Meja PTM Lotus Jasmine"
+                loading="lazy"
+                class="w-full h-full object-cover object-[50%_62%] group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="absolute top-3 right-3 w-9 h-9 rounded-full bg-navy-950/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 backdrop-blur-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6" />
+              </svg>
+            </div>
+            <figcaption class="p-4 bg-white border-t border-slate-100">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-court-green">Fasilitas Lapangan</span>
+              <p class="font-semibold text-sm text-navy-900 mt-0.5">Suasana Lapangan Outdoor PTM Lotus Jasmine yang Teduh &amp; Asri</p>
+            </figcaption>
+          </figure>
+
+          <!-- Galeri 2 -->
+          <figure
+            class="gallery-card group relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer"
+            data-index="1"
+            data-src="assets/galeri-2.jpg"
+            data-caption="Persiapan Pertandingan Persahabatan Antar Anggota TTC Lotus"
+            tabindex="0"
+            role="button"
+            aria-label="Perbesar foto: Persiapan Pertandingan Persahabatan Antar Anggota TTC Lotus"
+          >
+            <div class="aspect-[4/3] overflow-hidden bg-navy-950">
+              <img
+                src="assets/galeri-2.jpg"
+                alt="Pemain TTC Lotus Siap Bertanding"
+                loading="lazy"
+                class="w-full h-full object-cover object-[50%_78%] group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="absolute top-3 right-3 w-9 h-9 rounded-full bg-navy-950/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 backdrop-blur-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6" />
+              </svg>
+            </div>
+            <figcaption class="p-4 bg-white border-t border-slate-100">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-pingpong-orange">Sparring Akhir Pekan</span>
+              <p class="font-semibold text-sm text-navy-900 mt-0.5">Persiapan Pertandingan Persahabatan Antar Anggota TTC Lotus</p>
+            </figcaption>
+          </figure>
+
+          <!-- Galeri 3 -->
+          <figure
+            class="gallery-card group relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer"
+            data-index="2"
+            data-src="assets/galeri-3.jpg"
+            data-caption="Kebersamaan & Silaturahmi Keluarga Besar TTC Lotus Jasmine"
+            tabindex="0"
+            role="button"
+            aria-label="Perbesar foto: Kebersamaan & Silaturahmi Keluarga Besar TTC Lotus Jasmine"
+          >
+            <div class="aspect-[4/3] overflow-hidden bg-navy-950">
+              <img
+                src="assets/galeri-3.jpg"
+                alt="Foto Bersama Anggota Komunitas TTC Lotus Jasmine"
+                loading="lazy"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="absolute top-3 right-3 w-9 h-9 rounded-full bg-navy-950/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 backdrop-blur-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6" />
+              </svg>
+            </div>
+            <figcaption class="p-4 bg-white border-t border-slate-100">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-court-blue">Komunitas &amp; Turnamen</span>
+              <p class="font-semibold text-sm text-navy-900 mt-0.5">Kebersamaan &amp; Silaturahmi Keluarga Besar TTC Lotus Jasmine</p>
+            </figcaption>
+          </figure>
+
+          <!-- Galeri 4 (Centered neatly or spanning on desktop 3-col grid so layout stays balanced) -->
+          <figure
+            class="gallery-card sm:col-span-1 lg:col-start-2 group relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer"
+            data-index="3"
+            data-src="assets/galeri-4.jpg"
+            data-caption="Serunya Aksi Permainan Ganda Rutin Setiap Sabtu & Minggu Pagi"
+            tabindex="0"
+            role="button"
+            aria-label="Perbesar foto: Serunya Aksi Permainan Ganda Rutin Setiap Sabtu & Minggu Pagi"
+          >
+            <div class="aspect-[4/3] overflow-hidden bg-navy-950">
+              <img
+                src="assets/galeri-4.jpg"
+                alt="Aksi Pertandingan Ganda Tenis Meja TTC Lotus"
+                loading="lazy"
+                class="w-full h-full object-cover object-[50%_78%] group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="absolute top-3 right-3 w-9 h-9 rounded-full bg-navy-950/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 backdrop-blur-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6" />
+              </svg>
+            </div>
+            <figcaption class="p-4 bg-white border-t border-slate-100">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-pingpong-orange">Aksi Pertandingan</span>
+              <p class="font-semibold text-sm text-navy-900 mt-0.5">Serunya Aksi Permainan Ganda Rutin Setiap Sabtu &amp; Minggu Pagi</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOKASI / MAPS TEMPAT ================= -->
+    <section id="lokasi" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Info & CTA -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900/5 text-navy-800 text-xs font-bold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-pingpong-orange"></span>
+              Lokasi Lapangan
+            </div>
+
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 tracking-tight leading-tight">
+              Kunjungi <span class="text-court-blue">PTM Lotus Jasmine</span>
+            </h2>
+
+            <p class="text-slate-600 text-base leading-relaxed">
+              Lapangan tenis meja kami berada di lingkungan yang asri dan nyaman di dalam kawasan <strong>Perumahan Lotus Jasmine</strong>. Silakan mampir untuk berolahraga dan bersilaturahmi!
+            </p>
+
+            <div class="rounded-2xl bg-white p-5 border border-slate-200 shadow-sm space-y-3">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-navy-900 text-pingpong-orange flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-navy-900 text-base">PTM Lotus Jasmine</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed mt-0.5">
+                    Perumahan Lotus Jasmine, Cilendek Barat, Kec. Bogor Barat, Kota Bogor, Jawa Barat
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <a
+                href="https://maps.app.goo.gl/eT5CSEpNMF9NTP7B8"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3.5 rounded-full font-bold text-sm sm:text-base bg-navy-900 hover:bg-navy-800 text-white shadow-lg hover:shadow-xl transition-all duration-200 group"
+              >
+                <svg class="w-5 h-5 text-pingpong-orange group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                </svg>
+                Buka di Google Maps
+                <svg class="w-4 h-4 opacity-75" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Responsive Google Maps Iframe -->
+          <div class="lg:col-span-7">
+            <div class="rounded-3xl overflow-hidden bg-white p-2.5 border border-slate-200 shadow-sport">
+              <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-2xl overflow-hidden bg-slate-200">
+                <iframe
+                  title="Peta Lokasi PTM Lotus Jasmine - Perumahan Lotus Jasmine"
+                  src="https://www.google.com/maps?q=Perumahan+Lotus+Jasmine+Cilendek+Barat+Bogor&hl=id&z=16&output=embed"
+                  class="absolute inset-0 w-full h-full border-0"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. MENU KEDUA: PENGURUS (STRUKTUR ORGANISASI) ================= -->
+    <section id="pengurus" class="py-16 sm:py-24 bg-white relative overflow-hidden">
+      <!-- Background subtle decoration -->
+      <div class="absolute inset-0 pointer-events-none opacity-40" aria-hidden="true" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pingpong-orange/10 text-orange-700 text-xs font-bold uppercase tracking-wider mb-3">
+            <span class="w-2 h-2 rounded-full bg-pingpong-orange"></span>
+            Organisasi Komunitas
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 tracking-tight mb-3">
+            Struktur Pengurus <span class="text-court-blue">TTC Lotus</span>
+          </h2>
+          <p class="text-slate-600 text-base">
+            Susunan pengurus yang menggerakkan kegiatan rutin, pengelolaan komunitas, dan dokumentasi TTC Lotus Jasmine.
+          </p>
+        </div>
+
+        <!-- Organization Hierarchy Card Wrapper -->
+        <div class="rounded-3xl bg-slate-50/90 backdrop-blur-sm border border-slate-200/90 shadow-sport px-3 py-10 sm:p-14">
+          <!--
+            Visual Hierarchy Diagram (Responsive Desktop & Mobile without broken connector lines):
+                      [ Ketua ]
+                          |
+                +---------+---------+
+                |                   |
+            [ Bendahara ]           |
+                |                   |
+                +---------+---------+
+                          |
+                      [ Media ]
+
+            Coordinate System inside responsive chart box:
+            - Center stem: x = 50%
+            - Left branch center: x = 27%
+            - Right branch line: x = 73%
+          -->
+          <div class="org-diagram max-w-[460px] w-full mx-auto select-none">
+
+            <!-- LEVEL 1: KETUA (Centered at 50%) -->
+            <div class="flex justify-center">
+              <div class="relative w-52 sm:w-64 rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white p-4 sm:p-5 text-center shadow-lg border-2 border-pingpong-orange">
+                <span class="inline-block px-3 py-0.5 rounded-full bg-pingpong-orange/20 border border-pingpong-orange/50 text-pingpong-amber text-[11px] sm:text-xs font-bold uppercase tracking-widest mb-1.5">
+                  Ketua
+                </span>
+                <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-wide text-white">
+                  SYAHRIZAL
+                </h3>
+              </div>
+            </div>
+
+            <!-- Connector: Center vertical drop from Ketua to Top Horizontal Split -->
+            <div class="relative h-8 sm:h-10">
+              <div class="absolute left-1/2 -translate-x-1/2 inset-y-0 w-[3px] bg-navy-800"></div>
+              <!-- Junction dot -->
+              <div class="absolute left-1/2 -translate-x-1/2 -bottom-1.5 w-3 h-3 rounded-full bg-pingpong-orange ring-4 ring-slate-50 z-10"></div>
+            </div>
+
+            <!-- MIDDLE SPLIT & MERGE BLOCK (Seamless rounded connector frame from x=27% to x=73%) -->
+            <div class="relative py-8 sm:py-10">
+              <!-- Unified 3px Rounded Connector Loop: Top split, Left stem, Right continuous stem, Bottom merge -->
+              <div class="absolute inset-y-0 left-[27%] right-[27%] border-[3px] border-navy-800 rounded-2xl pointer-events-none"></div>
+
+              <!-- LEVEL 2: BENDAHARA Card centered on Left Axis (x = 27%) -->
+              <div class="relative z-10 flex items-center">
+                <div class="w-[54%] flex justify-center px-1">
+                  <div class="w-full max-w-[220px] rounded-2xl bg-white text-navy-900 px-3 py-3.5 sm:p-5 text-center shadow-md border-2 border-navy-800 hover:border-court-emerald transition-colors">
+                    <span class="inline-block px-2.5 sm:px-3 py-0.5 rounded-full bg-court-emerald/15 text-court-green text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-1">
+                      Bendahara
+                    </span>
+                    <h3 class="font-display font-extrabold text-base sm:text-2xl tracking-wide text-navy-900">
+                      SUNSHINE
+                    </h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Connector: Center vertical drop from Bottom Horizontal Merge to Media -->
+            <div class="relative h-8 sm:h-10">
+              <!-- Junction dot -->
+              <div class="absolute left-1/2 -translate-x-1/2 -top-1.5 w-3 h-3 rounded-full bg-court-emerald ring-4 ring-slate-50 z-10"></div>
+              <div class="absolute left-1/2 -translate-x-1/2 inset-y-0 w-[3px] bg-navy-800"></div>
+            </div>
+
+            <!-- LEVEL 3: MEDIA (Centered at 50%) -->
+            <div class="flex justify-center">
+              <div class="relative w-52 sm:w-64 rounded-2xl bg-white text-navy-900 p-4 sm:p-5 text-center shadow-md border-2 border-navy-800 hover:border-pingpong-orange transition-colors">
+                <span class="inline-block px-3 py-0.5 rounded-full bg-navy-900/10 text-navy-800 text-[11px] sm:text-xs font-bold uppercase tracking-widest mb-1.5">
+                  Media
+                </span>
+                <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-wide text-navy-900">
+                  OM ER
+                </h3>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 4. FOOTER ================= -->
+  <footer class="bg-navy-950 text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- Brand & Small Logo -->
+        <div class="flex items-center gap-3.5 text-center md:text-left">
+          <img
+            src="assets/logo-ttc.png"
+            alt="Logo TTC Lotus"
+            class="w-10 h-10 rounded-full object-cover bg-white p-0.5 ring-2 ring-pingpong-orange/70 shrink-0"
+          />
+          <div>
+            <p class="font-display font-bold text-base sm:text-lg text-white">
+              TTC Lotus — Perumahan Lotus Jasmine
+            </p>
+            <p class="text-xs text-slate-400">
+              Table Tennis Club Lotus Jasmine • Sehat, Guyub &amp; Sportif
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Footer Links -->
+        <div class="flex flex-wrap items-center justify-center gap-5 text-xs sm:text-sm font-medium text-slate-400">
+          <a href="#home" class="hover:text-white transition-colors">Home</a>
+          <a href="#jadwal" class="hover:text-white transition-colors">Jadwal</a>
+          <a href="#galeri" class="hover:text-white transition-colors">Galeri</a>
+          <a href="#lokasi" class="hover:text-white transition-colors">Lokasi</a>
+          <a href="#pengurus" class="hover:text-white transition-colors">Pengurus</a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>&copy; 2026 TTC Lotus — Perumahan Lotus Jasmine. Hak Cipta Dilindungi.</p>
+        <p class="text-slate-500">Sabtu &amp; Minggu • 08.00 WIB – Selesai</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= LIGHTBOX MODAL (GALERI) ================= -->
+  <div
+    id="lightbox-modal"
+    class="hidden-modal fixed inset-0 z-[100] bg-navy-950/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Pratinjau Foto Galeri"
+  >
+    <!-- Close Button -->
+    <button
+      id="lightbox-close"
+      type="button"
+      aria-label="Tutup Foto"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border border-white/15 transition focus:outline-none focus:ring-2 focus:ring-pingpong-orange z-20"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <!-- Prev Button -->
+    <button
+      id="lightbox-prev"
+      type="button"
+      aria-label="Foto Sebelumnya"
+      class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border border-white/15 transition focus:outline-none focus:ring-2 focus:ring-pingpong-orange z-20"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <!-- Next Button -->
+    <button
+      id="lightbox-next"
+      type="button"
+      aria-label="Foto Selanjutnya"
+      class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border border-white/15 transition focus:outline-none focus:ring-2 focus:ring-pingpong-orange z-20"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <!-- Image & Caption Container -->
+    <div class="relative max-w-5xl w-full flex flex-col items-center">
+      <img
+        id="lightbox-img"
+        src=""
+        alt="Pratinjau Galeri TTC Lotus"
+        class="max-h-[78vh] w-auto max-w-full rounded-2xl shadow-2xl border border-white/15 object-contain bg-navy-900"
+      />
+      <div class="mt-4 text-center px-4">
+        <span id="lightbox-counter" class="inline-block text-xs font-bold uppercase tracking-widest text-pingpong-amber mb-1">1 / 4</span>
+        <p id="lightbox-caption" class="text-sm sm:text-base font-medium text-white"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT RINGAN ================= -->
+  <script>
+    (function () {
+      // 1. Mobile Navigation Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu(forceClose) {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceClose ? false : isHidden;
+
+        if (shouldOpen) {
+          mobileMenu.classList.remove('hidden');
+          iconOpen.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      mobileBtn.addEventListener('click', function () {
+        toggleMobileMenu(false);
+      });
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          toggleMobileMenu(true);
+        });
+      });
+
+      // 2. Active Section Scroll Spy for Desktop Nav
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link[data-section]');
+
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 140;
+        let currentId = 'home';
+
+        sections.forEach(function (sec) {
+          if (scrollPos >= sec.offsetTop) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(function (link) {
+          if (link.getAttribute('data-section') === currentId) {
+            link.classList.add('active', 'text-white');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+
+      // 3. Lightbox Modal for Gallery
+      const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
+      const modal = document.getElementById('lightbox-modal');
+      const modalImg = document.getElementById('lightbox-img');
+      const modalCaption = document.getElementById('lightbox-caption');
+      const modalCounter = document.getElementById('lightbox-counter');
+      const btnClose = document.getElementById('lightbox-close');
+      const btnPrev = document.getElementById('lightbox-prev');
+      const btnNext = document.getElementById('lightbox-next');
+
+      let currentIndex = 0;
+
+      const items = galleryCards.map(function (card) {
+        return {
+          src: card.getAttribute('data-src'),
+          caption: card.getAttribute('data-caption')
+        };
+      });
+
+      function showLightbox(index) {
+        currentIndex = (index + items.length) % items.length;
+        const item = items[currentIndex];
+        modalImg.src = item.src;
+        modalImg.alt = item.caption;
+        modalCaption.textContent = item.caption;
+        modalCounter.textContent = (currentIndex + 1) + ' / ' + items.length;
+
+        modal.classList.remove('hidden-modal');
+        modal.classList.add('visible-modal');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        modal.classList.remove('visible-modal');
+        modal.classList.add('hidden-modal');
+        document.body.style.overflow = '';
+      }
+
+      galleryCards.forEach(function (card, idx) {
+        card.addEventListener('click', function () {
+          showLightbox(idx);
+        });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            showLightbox(idx);
+          }
+        });
+      });
+
+      btnClose.addEventListener('click', closeLightbox);
+      btnPrev.addEventListener('click', function (e) {
+        e.stopPropagation();
+        showLightbox(currentIndex - 1);
+      });
+      btnNext.addEventListener('click', function (e) {
+        e.stopPropagation();
+        showLightbox(currentIndex + 1);
+      });
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!modal.classList.contains('visible-modal')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showLightbox(currentIndex - 1);
+        if (e.key === 'ArrowRight') showLightbox(currentIndex + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
